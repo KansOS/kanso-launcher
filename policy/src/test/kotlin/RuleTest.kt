@@ -1,6 +1,7 @@
 package eu.kanso.launcher.policy
 
 import java.time.LocalDate
+import java.time.format.DateTimeParseException
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
@@ -20,5 +21,12 @@ class RuleTest {
 
         val expectedDate = LocalDate.of(2027, 1, 11)
         assertEquals(expectedDate, rule.expiresAt)
+    }
+
+    @Test(expected = DateTimeParseException::class)
+    fun rejectsInvalidDate() {
+        Json.decodeFromString<Rule>(
+            """{ "value": "askCaregiver", "reason": { "source": "level", "domain": "communication", "value": 2 }, "expiresAt": "2027-13-45" }"""
+        )
     }
 }

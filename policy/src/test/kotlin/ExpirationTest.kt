@@ -17,4 +17,9 @@ class ExpirationTest {
     fun ruleIsActiveTheDayOf() {
         assertTrue(isActive(expiresAt, today = LocalDate.of(2026, 12, 4)))
     }
+
+    @Test
+    fun ruleHasExpiredTheDayAfter() {
+        assertFalse(isActive(expiresAt, today = LocalDate.of(2026, 12, 5)))
+    }
 }
