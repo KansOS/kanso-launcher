@@ -1,9 +1,12 @@
 package eu.kanso.launcher.ui
 
 import androidx.annotation.DrawableRes
+import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Row
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.layout.size
+import androidx.compose.foundation.shape.CircleShape
 import androidx.compose.material3.Icon
 import androidx.compose.material3.LocalContentColor
 import androidx.compose.material3.MaterialTheme
@@ -59,4 +62,16 @@ fun IconLabel(
         }
         Text(text, color = color, fontWeight = fontWeight)
     }
+}
+
+@Composable
+fun StatusPill(@DrawableRes iconRes: Int, text: String, background: Color, content: Color) {
+    IconLabel(
+        iconRes,
+        text,
+        color = content,
+        modifier = Modifier
+            .background(background, CircleShape)
+            .padding(horizontal = 16.dp, vertical = 8.dp)
+    )
 }

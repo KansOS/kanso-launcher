@@ -6,6 +6,9 @@
     <string name="rule_unknown">Une règle que votre téléphone ne sait pas encore expliquer</string>
     <string name="value_ask_caregiver">Vous demandez d\'abord à votre accompagnant.</string>
     <string name="expires_on">Jusqu\'au %1$s</string>
+    <string name="ends_today">Fin aujourd\'hui</string>
+    <string name="ends_tomorrow">Fin demain</string>
+    <string name="ends_in_days">Fin dans %1$d jours</string>
     <string name="value_unknown">Votre téléphone ne sait pas encore expliquer ce que fait cette règle.</string>
     <string name="rules_unreadable">Votre téléphone n\'arrive pas à lire vos réglages. Parlez-en à votre accompagnant.</string>
     <!-- Rules -->

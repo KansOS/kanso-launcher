@@ -18,20 +18,27 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
+import java.time.Instant
 import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 import eu.kanso.launcher.policy.Rule
+import eu.kanso.launcher.policy.daysLeft
 import eu.kanso.launcher.ui.IconLabel
+import eu.kanso.launcher.ui.StatusPill
 import eu.kanso.launcher.ui.Title
+import eu.kanso.launcher.ui.theme.PlumBackground
+import eu.kanso.launcher.ui.theme.PlumText
+
+const val ENDING_SOON_DAYS = 7
 
 // ==========================================================================
 // COMPOSABLES
 // ==========================================================================
 
 @Composable
-fun RulesScreen(rules: List<Rule>?, modifier: Modifier = Modifier) {
+fun RulesScreen(rules: List<Rule>?, now: Instant, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(24.dp),
@@ -50,16 +57,17 @@ fun RulesScreen(rules: List<Rule>?, modifier: Modifier = Modifier) {
             }
         } else {
             items(rules) { rule ->
-                RuleCard(rule)
+                RuleCard(rule, now)
             }
         }
     }
 }
 
 @Composable
-fun RuleCard(rule: Rule) {
+fun RuleCard(rule: Rule, now: Instant) {
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     val endDate = stringResource(R.string.expires_on, frenchDate(rule.expiresAt))
+    val days = daysLeft(rule.expiresAt, now)
 
     Column(
         modifier = Modifier
@@ -79,7 +87,16 @@ fun RuleCard(rule: Rule) {
             stringResource(reasonLabel(rule.reason.source)),
             color = secondary
         )
-        IconLabel(R.drawable.ic_calendar, endDate, color = secondary)
+        if (isEndingSoon(days)) {
+            StatusPill(
+                R.drawable.ic_clock,
+                stringResource(endingSoonLabel(days), days),
+                background = PlumBackground,
+                content = PlumText
+            )
+        } else {
+            IconLabel(R.drawable.ic_calendar, endDate, color = secondary)
+        }
     }
 }
 
@@ -116,6 +133,13 @@ fun reasonLabel(source: String): Int = when (source) {
     else -> R.string.reason_unknown
 }
 
+@StringRes
+fun endingSoonLabel(daysLeft: Int): Int = when (daysLeft) {
+    0 -> R.string.ends_today
+    1 -> R.string.ends_tomorrow
+    else -> R.string.ends_in_days
+}
+
 // ==========================================================================
 // ICONS
 // ==========================================================================
@@ -144,4 +168,8 @@ fun reasonIcon(source: String): Int? = when (source) {
 
 fun frenchDate(date: OffsetDateTime): String {
     return DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH).format(date)
+}
+
+fun isEndingSoon(daysLeft: Int): Boolean {
+    return daysLeft <= ENDING_SOON_DAYS
 }

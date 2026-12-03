@@ -22,9 +22,10 @@ class MainActivity : ComponentActivity() {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
 
+        val now = Instant.now()
         val rules = try {
             val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
-            activeRules(policy, Instant.now())
+            activeRules(policy, now)
         } catch (e: Exception) {
             Logger.error("Failed to load policy", e)
             null
@@ -33,7 +34,7 @@ class MainActivity : ComponentActivity() {
         setContent {
             KansoLauncherTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    RulesScreen(rules, modifier = Modifier.padding(innerPadding))
+                    RulesScreen(rules, now, modifier = Modifier.padding(innerPadding))
                 }
             }
         }
