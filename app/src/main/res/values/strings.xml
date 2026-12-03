@@ -1,3 +1,32 @@
 <resources>
     <string name="app_name">Kanso Launcher</string>
+    <string name="rules_title">Ce qui est réglé pour vous</string>
+    <string name="rules_empty">Rien n\'est réglé pour vous en ce moment.</string>
+    <string name="rule_unknown_outgoing_sms">Envoyer un SMS à un numéro inconnu</string>
+    <string name="rule_unknown">Une règle que votre téléphone ne sait pas encore expliquer</string>
+    <string name="value_ask_caregiver">Vous demandez d\'abord à votre accompagnant.</string>
+    <string name="expires_on">Jusqu\'au %1$s</string>
+    <string name="ends_today">Fin aujourd\'hui</string>
+    <string name="ends_tomorrow">Fin demain</string>
+    <string name="ends_in_days">Fin dans %1$d jours</string>
+    <string name="value_unknown">Votre téléphone ne sait pas encore expliquer ce que fait cette règle.</string>
+    <string name="rules_unreadable">Votre téléphone n\'arrive pas à lire vos réglages. Parlez-en à votre accompagnant.</string>
+    <!-- Rules -->
+    <string name="rule_unknown_incoming_call">Appel d\'un numéro inconnu</string>
+    <string name="rule_unknown_incoming_sms">SMS d\'un numéro inconnu</string>
+    <string name="rule_unknown_outgoing_call">Appeler un numéro inconnu</string>
+    <string name="rule_telemarketing_calls">Appels de démarchage</string>
+
+    <!-- What the rule does -->
+    <string name="value_allow">Rien de particulier.</string>
+    <string name="value_warn">Vous voyez un avertissement, puis vous décidez.</string>
+    <string name="value_notify_caregiver">Votre accompagnant est prévenu. Il ne voit ni le numéro ni le message.</string>
+    <string name="value_silence">Le téléphone ne sonne pas. L\'appel reste dans l\'historique.</string>
+    <string name="value_reject">L\'appel est refusé.</string>
+
+    <!-- Why -->
+    <string name="reason_caregiver">Réglé par votre accompagnant</string>
+    <string name="reason_agreement">Décidé ensemble</string>
+    <string name="reason_request">Demandé par vous</string>
+    <string name="reason_unknown">Origine du réglage inconnue</string>
 </resources>
