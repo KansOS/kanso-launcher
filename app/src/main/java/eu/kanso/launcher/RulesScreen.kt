@@ -25,6 +25,8 @@ import java.util.Locale
 
 import eu.kanso.launcher.policy.Rule
 import eu.kanso.launcher.policy.daysLeft
+import eu.kanso.launcher.policy.listValue
+import eu.kanso.launcher.policy.textValue
 import eu.kanso.launcher.ui.IconLabel
 import eu.kanso.launcher.ui.StatusPill
 import eu.kanso.launcher.ui.Title
@@ -81,7 +83,7 @@ fun RuleCard(rule: Rule, now: Instant) {
             stringResource(ruleLabel(rule.id)),
             fontWeight = FontWeight.Medium
         )
-        Text(stringResource(valueLabel(rule.value)))
+        Text(stringResource(ruleValueLabel(rule)))
         IconLabel(
             reasonIcon(rule.reason.source),
             stringResource(reasonLabel(rule.reason.source)),
@@ -111,6 +113,7 @@ fun ruleLabel(id: String): Int = when (id) {
     "unknownOutgoingCall" -> R.string.rule_unknown_outgoing_call
     "unknownOutgoingSms" -> R.string.rule_unknown_outgoing_sms
     "telemarketingCalls" -> R.string.rule_telemarketing_calls
+    "visibleApps" -> R.string.rule_visible_apps
     else -> R.string.rule_unknown
 }
 
@@ -123,6 +126,16 @@ fun valueLabel(value: String): Int = when (value) {
     "silence" -> R.string.value_silence
     "reject" -> R.string.value_reject
     else -> R.string.value_unknown
+}
+
+@StringRes
+fun ruleValueLabel(rule: Rule): Int {
+    val text = rule.textValue
+    return when {
+        text != null -> valueLabel(text)
+        rule.listValue != null -> R.string.value_visible_apps
+        else -> R.string.value_unknown
+    }
 }
 
 @StringRes
@@ -151,6 +164,7 @@ fun ruleIcon(id: String): Int? = when (id) {
     "unknownOutgoingCall" -> R.drawable.ic_phone_outgoing
     "unknownOutgoingSms" -> R.drawable.ic_send
     "telemarketingCalls" -> R.drawable.ic_phone_off
+    "visibleApps" -> R.drawable.ic_layout_grid
     else -> null
 }
 

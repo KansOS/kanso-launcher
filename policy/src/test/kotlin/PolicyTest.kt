@@ -22,7 +22,8 @@ class PolicyTest {
             "unknownIncomingSms",
             "unknownOutgoingCall",
             "unknownOutgoingSms",
-            "telemarketingCalls"
+            "telemarketingCalls",
+            "visibleApps"
         )
         assertEquals(expected, ids)
     }
@@ -52,7 +53,7 @@ class PolicyTest {
 
     @Test
     fun readsVisibleApps() {
-        val packages = policy.apps.map { it.packageName }
+        val packages = policy.rules.first { it.id == "visibleApps" }.listValue
         assertEquals(listOf("com.whatsapp", "com.google.android.youtube"), packages)
     }
 
@@ -60,9 +61,19 @@ class PolicyTest {
     fun ignoresFieldsItDoesNotKnow() {
         val json = """
             { "version": 4, "publishedAt": "2026-12-04T10:00:00+01:00", "region": "FR",
-              "rules": [], "contacts": [], "guidance": [], "apps": [],
+              "rules": [], "contacts": [], "guidance": [],
               "fieldAddedLaterByTheServer": true }
         """
         assertEquals(4, parsePolicy(json).version)
+    }
+
+    @Test
+    fun missingListsCountAsEmpty() {
+        val policy = parsePolicy(
+            """{ "version": 5, "publishedAt": "2026-12-04T10:00:00+01:00", "region": "FR" }"""
+        )
+        assertEquals(emptyList<Rule>(), policy.rules)
+        assertEquals(emptyList<Contact>(), policy.contacts)
+        assertEquals(emptyList<GuidanceFlow>(), policy.guidance)
     }
 }

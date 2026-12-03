@@ -1,5 +1,6 @@
 package eu.kanso.launcher.policy
 
+import kotlinx.serialization.json.JsonPrimitive
 import org.junit.Assert.assertEquals
 import org.junit.Test
 import java.time.Instant
@@ -9,7 +10,7 @@ class ActiveRulesTest {
     private fun rule(id: String, expiresAt: String) = Rule(
         id = id,
         domain = "communication",
-        value = "askCaregiver",
+        value = JsonPrimitive("askCaregiver"),
         reason = Reason("caregiver"),
         expiresAt = OffsetDateTime.parse(expiresAt)
     )
@@ -23,8 +24,7 @@ class ActiveRulesTest {
             rule("unknownIncomingCall", "2027-03-01T23:59:59+01:00")
         ),
         contacts = emptyList(),
-        guidance = emptyList(),
-        apps = emptyList()
+        guidance = emptyList()
     )
 
     private fun activeIds(now: String) = activeRules(policy, Instant.parse(now)).map { it.id }

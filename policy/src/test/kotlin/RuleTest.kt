@@ -19,7 +19,8 @@ class RuleTest {
 
         assertEquals("unknownOutgoingSms", rule.id)
         assertEquals("communication", rule.domain)
-        assertEquals("askCaregiver", rule.value)
+        assertEquals("askCaregiver", rule.textValue)
+        assertNull(rule.listValue)
         assertEquals(Reason("caregiver"), rule.reason)
         assertEquals(OffsetDateTime.parse("2027-01-11T23:59:59+01:00"), rule.expiresAt)
     }
@@ -34,6 +35,19 @@ class RuleTest {
         )
 
         assertNull(rule.domain)
+    }
+
+    @Test
+    fun readsListValue() {
+        val rule = Json.decodeFromString<Rule>(
+            """
+            { "id": "visibleApps", "value": ["com.whatsapp", "com.google.android.youtube"],
+              "reason": { "source": "caregiver" }, "expiresAt": "2027-03-03T23:59:59+01:00" }
+            """
+        )
+
+        assertEquals(listOf("com.whatsapp", "com.google.android.youtube"), rule.listValue)
+        assertNull(rule.textValue)
     }
 
     @Test(expected = DateTimeParseException::class)

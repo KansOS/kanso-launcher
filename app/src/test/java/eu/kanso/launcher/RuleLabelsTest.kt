@@ -11,7 +11,8 @@ class RuleLabelsTest {
             "unknownIncomingSms" to R.string.rule_unknown_incoming_sms,
             "unknownOutgoingCall" to R.string.rule_unknown_outgoing_call,
             "unknownOutgoingSms" to R.string.rule_unknown_outgoing_sms,
-            "telemarketingCalls" to R.string.rule_telemarketing_calls
+            "telemarketingCalls" to R.string.rule_telemarketing_calls,
+            "visibleApps" to R.string.rule_visible_apps
         )
         assertEquals(expected, expected.mapValues { (id, _) -> ruleLabel(id) })
     }
