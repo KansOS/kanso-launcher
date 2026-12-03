@@ -21,8 +21,15 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
-        val rules = activeRules(policy, LocalDate.now())
+        
+        val rules = try {
+            val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
+            activeRules(policy, LocalDate.now())
+        } catch (e: Exception) {
+            Logger.error("Failed to load policy", e)
+            null
+        }
+
         setContent {
             KansoLauncherTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
