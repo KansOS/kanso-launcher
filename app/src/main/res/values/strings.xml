@@ -5,7 +5,7 @@
     <string name="rule_unknown_outgoing_sms">Envoyer un SMS à un numéro inconnu</string>
     <string name="rule_unknown">Une règle que votre téléphone ne sait pas encore expliquer</string>
     <string name="value_ask_caregiver">Vous demandez d\'abord à votre accompagnant.</string>
-    <string name="expires_on">Elle prend fin le %1$s.</string>
+    <string name="expires_on">Jusqu\'au %1$s</string>
     <string name="value_unknown">Votre téléphone ne sait pas encore expliquer ce que fait cette règle.</string>
     <string name="rules_unreadable">Votre téléphone n\'arrive pas à lire vos réglages. Parlez-en à votre accompagnant.</string>
     <!-- Rules -->
@@ -22,8 +22,8 @@
     <string name="value_reject">L\'appel est refusé.</string>
 
     <!-- Why -->
-    <string name="reason_caregiver">Votre accompagnant a fait ce réglage.</string>
-    <string name="reason_agreement">Vous avez décidé ce réglage ensemble.</string>
-    <string name="reason_request">Vous avez demandé ce réglage.</string>
-    <string name="reason_unknown">Votre téléphone ne sait pas encore d\'où vient ce réglage.</string>
+    <string name="reason_caregiver">Réglé par votre accompagnant</string>
+    <string name="reason_agreement">Décidé ensemble</string>
+    <string name="reason_request">Demandé par vous</string>
+    <string name="reason_unknown">Origine du réglage inconnue</string>
 </resources>
