@@ -1,3 +1,12 @@
 <resources>
     <string name="app_name">Kanso Launcher</string>
+    <string name="rules_title">Ce qui est réglé pour vous</string>
+    <string name="rules_empty">Rien n\'est réglé pour vous en ce moment.</string>
+    <string name="rule_unknown_outgoing_sms">Envoyer un SMS à un numéro inconnu</string>
+    <string name="rule_unknown">Une règle que votre téléphone ne sait pas encore expliquer</string>
+    <string name="value_ask_caregiver">Vous demandez d\'abord à votre accompagnant.</string>
+    <string name="reason_level">Cette règle vient de votre niveau %1$d en %2$s.</string>
+    <string name="domain_communication">communication</string>
+    <string name="expires_on">Elle prend fin le %1$s.</string>
+    <string name="value_unknown">Votre téléphone ne sait pas encore expliquer ce que fait cette règle.</string>
 </resources>

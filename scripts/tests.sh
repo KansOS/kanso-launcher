@@ -10,11 +10,12 @@ status=0
 run_module() {
     title=$1
     module=$2
-    results="$module/build/test-results/test"
+    task=${3:-test} # Android nomme sa tâche testDebugUnitTest
+    results="$module/build/test-results/$task"
 
     printf "${BOLD}=== %s ===${RESET}\n" "$title"
     rm -rf "$results" # pas de vieux résultats si la compilation échoue
-    output=$(./gradlew ":$module:test" --rerun-tasks --console=plain 2>&1)
+    output=$(./gradlew ":$module:$task" --rerun --console=plain 2>&1)
 
     if ! ls "$results"/*.xml >/dev/null 2>&1; then
         printf "${RED}Les tests n'ont pas pu être lancés (erreur de compilation ?)${RESET}\n"
@@ -59,5 +60,6 @@ run_module() {
 }
 
 run_module "Policy" policy
+run_module "App" app testDebugUnitTest
 
 exit $status
