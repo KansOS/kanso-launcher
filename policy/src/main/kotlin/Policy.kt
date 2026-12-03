@@ -2,6 +2,7 @@ package eu.kanso.launcher.policy
 
 import java.time.LocalDate
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.json.Json
 
 @Serializable
 data class Guidance(
@@ -19,3 +20,7 @@ data class Policy(
     val communication: Map<String, Rule>,
     val guidance: Guidance
 )
+
+fun parsePolicy(json: String): Policy {
+    return Json.decodeFromString<Policy>(json)
+}

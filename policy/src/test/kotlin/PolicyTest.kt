@@ -1,14 +1,11 @@
 package eu.kanso.launcher.policy
 
 import java.time.LocalDate
-import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
 import org.junit.Test
 
 class PolicyTest {
-    private val policy = Json.decodeFromString<Policy>(
-        javaClass.getResource("/policy.json")!!.readText()
-    )
+    private val policy = parsePolicy(javaClass.getResource("/policy.json")!!.readText())
 
     @Test
     fun readsPolicyHeader() {
