@@ -13,6 +13,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 import eu.kanso.launcher.policy.Rule
+import eu.kanso.launcher.ui.Title
 
 // ==========================================================================
 // COMPOSABLES
@@ -22,7 +23,7 @@ import eu.kanso.launcher.policy.Rule
 fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
     LazyColumn(modifier) {
         item {
-            Text(stringResource(R.string.rules_title))
+            Title(stringResource(R.string.rules_title))
         }
         if (rules == null) {
             item {
