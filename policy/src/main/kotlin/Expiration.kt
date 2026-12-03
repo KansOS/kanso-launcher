@@ -1,16 +1,14 @@
 package eu.kanso.launcher.policy
 
-import java.time.LocalDate
+import java.time.Instant
+import java.time.OffsetDateTime
 
-fun isActive(expiresAt: LocalDate, today: LocalDate): Boolean {
-    return today <= expiresAt
+fun isActive(expiresAt: OffsetDateTime, now: Instant): Boolean {
+    return now <= expiresAt.toInstant()
 }
 
-fun activeRules(policy: Policy, today: LocalDate): Map<String, Rule> {
-    if (!isActive(policy.expiresAt, today)) {
-        return emptyMap()
-    }
-    return policy.communication.filterValues { rule ->
-        isActive(rule.expiresAt, today)
+fun activeRules(policy: Policy, now: Instant): List<Rule> {
+    return policy.rules.filter {
+        isActive(it.expiresAt, now)
     }
 }

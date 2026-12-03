@@ -2,47 +2,52 @@ package eu.kanso.launcher.policy
 
 import org.junit.Assert.assertEquals
 import org.junit.Test
-import java.time.LocalDate
+import java.time.Instant
+import java.time.OffsetDateTime
 
 class ActiveRulesTest {
-    private fun rule(expiresAt: LocalDate) = Rule(
+    private fun rule(id: String, expiresAt: String) = Rule(
+        id = id,
+        domain = "communication",
         value = "askCaregiver",
-        reason = Reason("level", "communication", 2),
-        expiresAt = expiresAt
+        reason = Reason("caregiver"),
+        expiresAt = OffsetDateTime.parse(expiresAt)
     )
-
-    private val shortRule = rule(LocalDate.of(2026, 12, 15))
-    private val longRule = rule(LocalDate.of(2027, 3, 1))
 
     private val policy = Policy(
         version = 1,
-        publishedAt = "2026-12-01T09:00:00Z",
-        expiresAt = LocalDate.of(2027, 1, 11),
-        communication = mapOf("unknownOutgoingSms" to shortRule, "unknownIncomingCall" to longRule),
-        guidance = Guidance(enabled = false, flows = emptyList(), mode = "showWithoutActing")
+        publishedAt = "2026-12-01T09:00:00+01:00",
+        region = "FR",
+        rules = listOf(
+            rule("unknownOutgoingSms", "2026-12-15T23:59:59+01:00"),
+            rule("unknownIncomingCall", "2027-03-01T23:59:59+01:00")
+        ),
+        contacts = emptyList(),
+        guidance = emptyList(),
+        apps = emptyList()
     )
+
+    private fun activeIds(now: String) = activeRules(policy, Instant.parse(now)).map { it.id }
+
+    private val both = listOf("unknownOutgoingSms", "unknownIncomingCall")
 
     @Test
     fun keepsEveryRuleWhileAllAreActive() {
-        val rules = activeRules(policy, today = LocalDate.of(2026, 12, 10))
-        assertEquals(setOf("unknownOutgoingSms", "unknownIncomingCall"), rules.keys)
+        assertEquals(both, activeIds("2026-12-10T12:00:00Z"))
+    }
+
+    @Test
+    fun keepsRuleUntilTheEndOfItsLastDay() {
+        assertEquals(both, activeIds("2026-12-15T22:59:59Z"))
     }
 
     @Test
     fun dropsExpiredRuleAndKeepsTheOthers() {
-        val rules = activeRules(policy, today = LocalDate.of(2026, 12, 16))
-        assertEquals(setOf("unknownIncomingCall"), rules.keys)
+        assertEquals(listOf("unknownIncomingCall"), activeIds("2026-12-15T23:00:00Z"))
     }
 
     @Test
-    fun keepsRulesOnThePolicyLastDay() {
-        val rules = activeRules(policy, today = LocalDate.of(2027, 1, 11))
-        assertEquals(setOf("unknownIncomingCall"), rules.keys)
-    }
-
-    @Test
-    fun dropsEveryRuleOnceThePolicyHasExpired() {
-        val rules = activeRules(policy, today = LocalDate.of(2027, 1, 12))
-        assertEquals(emptyMap<String, Rule>(), rules)
+    fun dropsEveryRuleOnceAllHaveExpired() {
+        assertEquals(emptyList<String>(), activeIds("2027-03-02T00:00:00Z"))
     }
 }

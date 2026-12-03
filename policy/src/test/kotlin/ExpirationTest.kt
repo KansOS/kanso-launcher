@@ -3,23 +3,31 @@ package eu.kanso.launcher.policy
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
-import java.time.LocalDate
+import java.time.Instant
+import java.time.OffsetDateTime
 
 class ExpirationTest {
-    private val expiresAt = LocalDate.of(2026, 12, 4)
+    // 4 December, 23:59:59 in Paris (winter, UTC+1) = 22:59:59 UTC
+    private val expiresAt = OffsetDateTime.parse("2026-12-04T23:59:59+01:00")
 
     @Test
-    fun ruleIsActiveTheDayBefore() {
-        assertTrue(isActive(expiresAt, today = LocalDate.of(2026, 12, 3)))
+    fun ruleIsActiveTheSecondBefore() {
+        assertTrue(isActive(expiresAt, now = Instant.parse("2026-12-04T22:59:58Z")))
     }
 
     @Test
-    fun ruleIsActiveTheDayOf() {
-        assertTrue(isActive(expiresAt, today = LocalDate.of(2026, 12, 4)))
+    fun ruleIsActiveAtTheExactEnd() {
+        assertTrue(isActive(expiresAt, now = Instant.parse("2026-12-04T22:59:59Z")))
     }
 
     @Test
-    fun ruleHasExpiredTheDayAfter() {
-        assertFalse(isActive(expiresAt, today = LocalDate.of(2026, 12, 5)))
+    fun ruleHasExpiredTheSecondAfter() {
+        assertFalse(isActive(expiresAt, now = Instant.parse("2026-12-04T23:00:00Z")))
+    }
+
+    @Test
+    fun offsetIsTakenIntoAccount() {
+        // 23:30 UTC on the 4th is already 00:30 on the 5th in Paris
+        assertFalse(isActive(expiresAt, now = Instant.parse("2026-12-04T23:30:00Z")))
     }
 }

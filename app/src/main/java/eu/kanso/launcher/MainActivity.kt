@@ -11,7 +11,7 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import java.time.LocalDate
+import java.time.Instant
 
 import eu.kanso.launcher.policy.activeRules
 import eu.kanso.launcher.policy.parsePolicy
@@ -24,7 +24,7 @@ class MainActivity : ComponentActivity() {
 
         val rules = try {
             val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
-            activeRules(policy, LocalDate.now())
+            activeRules(policy, Instant.now())
         } catch (e: Exception) {
             Logger.error("Failed to load policy", e)
             null

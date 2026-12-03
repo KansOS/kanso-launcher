@@ -15,8 +15,9 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
-import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
@@ -29,7 +30,7 @@ import eu.kanso.launcher.ui.Title
 // ==========================================================================
 
 @Composable
-fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
+fun RulesScreen(rules: List<Rule>?, modifier: Modifier = Modifier) {
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(24.dp),
@@ -47,26 +48,24 @@ fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
                 Text(stringResource(R.string.rules_empty))
             }
         } else {
-            items(rules.entries.toList()) { (name, rule) ->
-                RuleCard(name, rule)
+            items(rules) { rule ->
+                RuleCard(rule)
             }
         }
     }
 }
 
 @Composable
-fun RuleCard(name: String, rule: Rule) {
-    val domain = stringResource(domainLabel(rule.reason.domain))
-
+fun RuleCard(rule: Rule) {
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
             .padding(16.dp)
     ) {
-        Text(stringResource(ruleLabel(name)))
+        Text(stringResource(ruleLabel(rule.id)), fontWeight = FontWeight.Medium)
         Text(stringResource(valueLabel(rule.value)))
-        Caption(stringResource(R.string.reason_level, rule.reason.value, domain))
+        Caption(stringResource(reasonLabel(rule.reason.source)))
         Caption(stringResource(R.string.expires_on, frenchDate(rule.expiresAt)))
     }
 }
@@ -76,27 +75,38 @@ fun RuleCard(name: String, rule: Rule) {
 // ==========================================================================
 
 @StringRes
-fun ruleLabel(name: String): Int = when (name) {
+fun ruleLabel(id: String): Int = when (id) {
+    "unknownIncomingCall" -> R.string.rule_unknown_incoming_call
+    "unknownIncomingSms" -> R.string.rule_unknown_incoming_sms
+    "unknownOutgoingCall" -> R.string.rule_unknown_outgoing_call
     "unknownOutgoingSms" -> R.string.rule_unknown_outgoing_sms
+    "telemarketingCalls" -> R.string.rule_telemarketing_calls
     else -> R.string.rule_unknown
 }
 
 @StringRes
 fun valueLabel(value: String): Int = when (value) {
+    "allow" -> R.string.value_allow
+    "warn" -> R.string.value_warn
+    "notifyCaregiver" -> R.string.value_notify_caregiver
     "askCaregiver" -> R.string.value_ask_caregiver
+    "silence" -> R.string.value_silence
+    "reject" -> R.string.value_reject
     else -> R.string.value_unknown
 }
 
 @StringRes
-fun domainLabel(domain: String): Int = when (domain) {
-    "communication" -> R.string.domain_communication
-    else -> R.string.domain_unknown
+fun reasonLabel(source: String): Int = when (source) {
+    "caregiver" -> R.string.reason_caregiver
+    "agreement" -> R.string.reason_agreement
+    "request" -> R.string.reason_request
+    else -> R.string.reason_unknown
 }
 
 // ==========================================================================
 // UTILITIES
 // ==========================================================================
 
-fun frenchDate(date: LocalDate): String {
+fun frenchDate(date: OffsetDateTime): String {
     return DateTimeFormatter.ofPattern("d MMMM yyyy", Locale.FRENCH).format(date)
 }

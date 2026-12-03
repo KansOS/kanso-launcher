@@ -5,10 +5,25 @@
     <string name="rule_unknown_outgoing_sms">Envoyer un SMS à un numéro inconnu</string>
     <string name="rule_unknown">Une règle que votre téléphone ne sait pas encore expliquer</string>
     <string name="value_ask_caregiver">Vous demandez d\'abord à votre accompagnant.</string>
-    <string name="reason_level">Cette règle vient de votre niveau %1$d en %2$s.</string>
-    <string name="domain_communication">communication</string>
     <string name="expires_on">Elle prend fin le %1$s.</string>
     <string name="value_unknown">Votre téléphone ne sait pas encore expliquer ce que fait cette règle.</string>
-    <string name="domain_unknown">un autre domaine</string>
     <string name="rules_unreadable">Votre téléphone n\'arrive pas à lire vos réglages. Parlez-en à votre accompagnant.</string>
+    <!-- Rules -->
+    <string name="rule_unknown_incoming_call">Appel d\'un numéro inconnu</string>
+    <string name="rule_unknown_incoming_sms">SMS d\'un numéro inconnu</string>
+    <string name="rule_unknown_outgoing_call">Appeler un numéro inconnu</string>
+    <string name="rule_telemarketing_calls">Appels de démarchage</string>
+
+    <!-- What the rule does -->
+    <string name="value_allow">Rien de particulier.</string>
+    <string name="value_warn">Vous voyez un avertissement, puis vous décidez.</string>
+    <string name="value_notify_caregiver">Votre accompagnant est prévenu. Il ne voit ni le numéro ni le message.</string>
+    <string name="value_silence">Le téléphone ne sonne pas. L\'appel reste dans l\'historique.</string>
+    <string name="value_reject">L\'appel est refusé.</string>
+
+    <!-- Why -->
+    <string name="reason_caregiver">Votre accompagnant a fait ce réglage.</string>
+    <string name="reason_agreement">Vous avez décidé ce réglage ensemble.</string>
+    <string name="reason_request">Vous avez demandé ce réglage.</string>
+    <string name="reason_unknown">Votre téléphone ne sait pas encore d\'où vient ce réglage.</string>
 </resources>

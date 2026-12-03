@@ -2,31 +2,47 @@ package eu.kanso.launcher.policy
 
 import kotlinx.serialization.json.Json
 import org.junit.Assert.assertEquals
+import org.junit.Assert.assertNull
 import org.junit.Test
-import java.time.LocalDate
+import java.time.OffsetDateTime
 import java.time.format.DateTimeParseException
 
 class RuleTest {
     @Test
     fun readsRuleFromJson() {
-        val json = """
-            { "value": "askCaregiver", "reason": { "source": "level", "domain": "communication", "value": 2 }, "expiresAt": "2027-01-11" }
-        """
-        val rule = Json.decodeFromString<Rule>(json)
+        val rule = Json.decodeFromString<Rule>(
+            """
+            { "id": "unknownOutgoingSms", "domain": "communication", "value": "askCaregiver",
+              "reason": { "source": "caregiver" }, "expiresAt": "2027-01-11T23:59:59+01:00" }
+            """
+        )
 
+        assertEquals("unknownOutgoingSms", rule.id)
+        assertEquals("communication", rule.domain)
         assertEquals("askCaregiver", rule.value)
-        assertEquals("level", rule.reason.source)
-        assertEquals("communication", rule.reason.domain)
-        assertEquals(2, rule.reason.value)
+        assertEquals(Reason("caregiver"), rule.reason)
+        assertEquals(OffsetDateTime.parse("2027-01-11T23:59:59+01:00"), rule.expiresAt)
+    }
 
-        val expectedDate = LocalDate.of(2027, 1, 11)
-        assertEquals(expectedDate, rule.expiresAt)
+    @Test
+    fun domainIsOptional() {
+        val rule = Json.decodeFromString<Rule>(
+            """
+            { "id": "telemarketingCalls", "value": "reject",
+              "reason": { "source": "agreement" }, "expiresAt": "2027-12-03T23:59:59+01:00" }
+            """
+        )
+
+        assertNull(rule.domain)
     }
 
     @Test(expected = DateTimeParseException::class)
     fun rejectsInvalidDate() {
         Json.decodeFromString<Rule>(
-            """{ "value": "askCaregiver", "reason": { "source": "level", "domain": "communication", "value": 2 }, "expiresAt": "2027-13-45" }"""
+            """
+            { "id": "unknownOutgoingSms", "value": "askCaregiver",
+              "reason": { "source": "caregiver" }, "expiresAt": "2027-13-45T23:59:59+01:00" }
+            """
         )
     }
 }
