@@ -24,5 +24,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "Kanso Launcher"
 include(":app")
-include(":guidance")
 include(":policy")
