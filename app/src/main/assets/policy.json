@@ -1,0 +1,17 @@
+{
+  "version": 7,
+  "publishedAt": "2026-10-11T14:32:00Z",
+  "expiresAt": "2027-01-11",
+  "communication": {
+    "unknownOutgoingSms": {
+      "value": "askCaregiver",
+      "reason": { "source": "level", "domain": "communication", "value": 2 },
+      "expiresAt": "2027-01-11"
+    }
+  },
+  "guidance": {
+    "enabled": true,
+    "flows": ["ameli.bookAppointment"],
+    "mode": "showWithoutActing"
+  }
+}

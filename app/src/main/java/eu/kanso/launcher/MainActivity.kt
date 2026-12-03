@@ -13,15 +13,18 @@ import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
 import eu.kanso.launcher.ui.theme.KansoLauncherTheme
 
+import eu.kanso.launcher.policy.parsePolicy
+
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
+        val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
         setContent {
             KansoLauncherTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
                     Greeting(
-                        name = "Android",
+                        name = policy.version.toString(),
                         modifier = Modifier.padding(innerPadding)
                     )
                 }
