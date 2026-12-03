@@ -21,7 +21,7 @@ fi
 
 output=$(ktlint -F "**/src/**/*.kt" "**/*.gradle.kts" 2>&1)
 if [ -z "$output" ]; then
-    printf '\033[32mOK\033[0m\n'
+    printf '\033[32mCoding style [OK]\033[0m\n'
 else
     echo "$output"
     exit 1

@@ -1,18 +1,27 @@
 package eu.kanso.launcher
 
 import androidx.annotation.StringRes
+import androidx.compose.foundation.border
+import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.padding
 import androidx.compose.foundation.lazy.LazyColumn
 import androidx.compose.foundation.lazy.items
+import androidx.compose.foundation.shape.RoundedCornerShape
+import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.res.stringResource
+import androidx.compose.ui.unit.dp
 import java.time.LocalDate
 import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 import eu.kanso.launcher.policy.Rule
+import eu.kanso.launcher.ui.Caption
 import eu.kanso.launcher.ui.Title
 
 // ==========================================================================
@@ -21,7 +30,11 @@ import eu.kanso.launcher.ui.Title
 
 @Composable
 fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
-    LazyColumn(modifier) {
+    LazyColumn(
+        modifier = modifier,
+        contentPadding = PaddingValues(24.dp),
+        verticalArrangement = Arrangement.spacedBy(16.dp)
+    ) {
         item {
             Title(stringResource(R.string.rules_title))
         }
@@ -45,11 +58,16 @@ fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
 fun RuleCard(name: String, rule: Rule) {
     val domain = stringResource(domainLabel(rule.reason.domain))
 
-    Column {
+    Column(
+        modifier = Modifier
+            .fillMaxWidth()
+            .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
+            .padding(16.dp)
+    ) {
         Text(stringResource(ruleLabel(name)))
         Text(stringResource(valueLabel(rule.value)))
-        Text(stringResource(R.string.reason_level, rule.reason.value, domain))
-        Text(stringResource(R.string.expires_on, frenchDate(rule.expiresAt)))
+        Caption(stringResource(R.string.reason_level, rule.reason.value, domain))
+        Caption(stringResource(R.string.expires_on, frenchDate(rule.expiresAt)))
     }
 }
 

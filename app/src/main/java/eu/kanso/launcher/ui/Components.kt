@@ -15,3 +15,12 @@ fun Title(text: String, modifier: Modifier = Modifier) {
         modifier = modifier.semantics { heading() }
     )
 }
+
+@Composable
+fun Caption(text: String, modifier: Modifier = Modifier) {
+    Text(
+        text = text,
+        color = MaterialTheme.colorScheme.onSurfaceVariant,
+        modifier = modifier
+    )
+}
