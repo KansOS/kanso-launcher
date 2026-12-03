@@ -12,7 +12,8 @@ class RuleIconsTest {
             "unknownIncomingSms" to R.drawable.ic_message_square,
             "unknownOutgoingCall" to R.drawable.ic_phone_outgoing,
             "unknownOutgoingSms" to R.drawable.ic_send,
-            "telemarketingCalls" to R.drawable.ic_phone_off
+            "telemarketingCalls" to R.drawable.ic_phone_off,
+            "visibleApps" to R.drawable.ic_layout_grid
         )
         assertEquals(expected, expected.mapValues { (id, _) -> ruleIcon(id) })
     }

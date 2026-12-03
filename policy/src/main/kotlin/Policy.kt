@@ -1,10 +1,8 @@
 package eu.kanso.launcher.policy
 
-import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
 import java.time.OffsetDateTime
-import java.time.format.DateTimeFormatter
 
 // ==========================================================================
 // DATA CLASSES
@@ -28,23 +26,13 @@ data class GuidanceFlow(
 )
 
 @Serializable
-data class App(
-    @SerialName("package")
-    val packageName: String,
-    val reason: Reason,
-    @Serializable(with = OffsetDateTimeSerializer::class)
-    val expiresAt: OffsetDateTime
-)
-
-@Serializable
 data class Policy(
     val version: Int,
     val publishedAt: String,
     val region: String,
-    val rules: List<Rule>,
-    val contacts: List<Contact>,
-    val guidance: List<GuidanceFlow>,
-    val apps: List<App>
+    val rules: List<Rule> = emptyList(),
+    val contacts: List<Contact> = emptyList(),
+    val guidance: List<GuidanceFlow> = emptyList()
 )
 
 // ==========================================================================

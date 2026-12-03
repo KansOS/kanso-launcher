@@ -7,36 +7,57 @@
       "id": "unknownIncomingCall",
       "domain": "communication",
       "value": "silence",
-      "reason": { "source": "agreement" },
+      "reason": {
+        "source": "agreement"
+      },
       "expiresAt": "2027-03-03T23:59:59+01:00"
     },
     {
       "id": "unknownIncomingSms",
       "domain": "communication",
       "value": "warn",
-      "reason": { "source": "agreement" },
+      "reason": {
+        "source": "agreement"
+      },
       "expiresAt": "2027-03-03T23:59:59+01:00"
     },
     {
       "id": "unknownOutgoingCall",
       "domain": "communication",
       "value": "notifyCaregiver",
-      "reason": { "source": "caregiver" },
+      "reason": {
+        "source": "caregiver"
+      },
       "expiresAt": "2027-01-11T23:59:59+01:00"
     },
     {
       "id": "unknownOutgoingSms",
       "domain": "communication",
       "value": "askCaregiver",
-      "reason": { "source": "caregiver" },
+      "reason": {
+        "source": "caregiver"
+      },
       "expiresAt": "2027-01-11T23:59:59+01:00"
     },
     {
       "id": "telemarketingCalls",
       "domain": "communication",
       "value": "reject",
-      "reason": { "source": "agreement" },
+      "reason": {
+        "source": "agreement"
+      },
       "expiresAt": "2027-12-03T23:59:59+01:00"
+    },
+    {
+      "id": "visibleApps",
+      "value": [
+        "com.whatsapp",
+        "com.google.android.youtube"
+      ],
+      "reason": {
+        "source": "caregiver"
+      },
+      "expiresAt": "2027-03-03T23:59:59+01:00"
     }
   ],
   "contacts": [
@@ -45,38 +66,34 @@
       "name": "Léa",
       "phone": "+33612345678",
       "trust": "close",
-      "reason": { "source": "request" }
+      "reason": {
+        "source": "request"
+      }
     },
     {
       "id": "c2",
       "name": "Karim",
       "phone": "+33698765432",
       "trust": "known",
-      "reason": { "source": "caregiver" }
+      "reason": {
+        "source": "caregiver"
+      }
     }
   ],
   "guidance": [
     {
       "flow": "ameli.bookAppointment",
-      "reason": { "source": "agreement" },
+      "reason": {
+        "source": "agreement"
+      },
       "expiresAt": "2027-03-03T23:59:59+01:00"
     },
     {
       "flow": "caf.declareResources",
-      "reason": { "source": "request" },
+      "reason": {
+        "source": "request"
+      },
       "expiresAt": "2027-05-31T23:59:59+02:00"
-    }
-  ],
-  "apps": [
-    {
-      "package": "com.whatsapp",
-      "reason": { "source": "caregiver" },
-      "expiresAt": "2027-03-03T23:59:59+01:00"
-    },
-    {
-      "package": "com.google.android.youtube",
-      "reason": { "source": "caregiver" },
-      "expiresAt": "2027-03-03T23:59:59+01:00"
     }
   ]
 }

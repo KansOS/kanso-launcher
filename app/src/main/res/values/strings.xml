@@ -16,11 +16,13 @@
     <string name="rule_unknown_incoming_sms">SMS d\'un numéro inconnu</string>
     <string name="rule_unknown_outgoing_call">Appeler un numéro inconnu</string>
     <string name="rule_telemarketing_calls">Appels de démarchage</string>
+    <string name="rule_visible_apps">Applications sur l\'accueil</string>
 
     <!-- What the rule does -->
     <string name="value_allow">Rien de particulier.</string>
     <string name="value_warn">Vous voyez un avertissement, puis vous décidez.</string>
-    <string name="value_notify_caregiver">Votre accompagnant est prévenu. Il ne voit ni le numéro ni le message.</string>
+    <string name="value_notify_caregiver">Chaque soir, votre accompagnant reçoit le nombre d\'appels et de SMS de numéros inconnus de la journée. Il ne voit ni les numéros, ni les messages, ni les heures.</string>
+    <string name="value_visible_apps">Seules les applications choisies sont affichées sur l\'accueil.</string>
     <string name="value_silence">Le téléphone ne sonne pas. L\'appel reste dans l\'historique.</string>
     <string name="value_reject">L\'appel est refusé.</string>
 
