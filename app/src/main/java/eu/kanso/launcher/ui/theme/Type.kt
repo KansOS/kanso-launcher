@@ -10,11 +10,18 @@ import androidx.compose.ui.unit.sp
 import eu.kanso.launcher.R
 
 val Lexend = FontFamily(
+    Font(R.font.lexend_light, FontWeight.Light),
     Font(R.font.lexend_regular, FontWeight.Normal),
     Font(R.font.lexend_medium, FontWeight.Medium)
 )
 
 val Typography = Typography(
+    displayLarge = TextStyle(
+        fontFamily = Lexend,
+        fontWeight = FontWeight.Light,
+        fontSize = 64.sp,
+        lineHeight = 64.sp
+    ),
     bodyLarge = TextStyle(
         fontFamily = Lexend,
         fontWeight = FontWeight.Normal,
