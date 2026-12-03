@@ -1,5 +1,6 @@
 package eu.kanso.launcher
 
+import androidx.annotation.DrawableRes
 import androidx.annotation.StringRes
 import androidx.compose.foundation.border
 import androidx.compose.foundation.layout.Arrangement
@@ -22,7 +23,7 @@ import java.time.format.DateTimeFormatter
 import java.util.Locale
 
 import eu.kanso.launcher.policy.Rule
-import eu.kanso.launcher.ui.Caption
+import eu.kanso.launcher.ui.IconLabel
 import eu.kanso.launcher.ui.Title
 
 // ==========================================================================
@@ -57,16 +58,28 @@ fun RulesScreen(rules: List<Rule>?, modifier: Modifier = Modifier) {
 
 @Composable
 fun RuleCard(rule: Rule) {
+    val secondary = MaterialTheme.colorScheme.onSurfaceVariant
+    val endDate = stringResource(R.string.expires_on, frenchDate(rule.expiresAt))
+
     Column(
         modifier = Modifier
             .fillMaxWidth()
             .border(1.dp, MaterialTheme.colorScheme.outline, RoundedCornerShape(20.dp))
-            .padding(16.dp)
+            .padding(16.dp),
+        verticalArrangement = Arrangement.spacedBy(8.dp)
     ) {
-        Text(stringResource(ruleLabel(rule.id)), fontWeight = FontWeight.Medium)
+        IconLabel(
+            ruleIcon(rule.id),
+            stringResource(ruleLabel(rule.id)),
+            fontWeight = FontWeight.Medium
+        )
         Text(stringResource(valueLabel(rule.value)))
-        Caption(stringResource(reasonLabel(rule.reason.source)))
-        Caption(stringResource(R.string.expires_on, frenchDate(rule.expiresAt)))
+        IconLabel(
+            reasonIcon(rule.reason.source),
+            stringResource(reasonLabel(rule.reason.source)),
+            color = secondary
+        )
+        IconLabel(R.drawable.ic_calendar, endDate, color = secondary)
     }
 }
 
@@ -101,6 +114,28 @@ fun reasonLabel(source: String): Int = when (source) {
     "agreement" -> R.string.reason_agreement
     "request" -> R.string.reason_request
     else -> R.string.reason_unknown
+}
+
+// ==========================================================================
+// ICONS
+// ==========================================================================
+
+@DrawableRes
+fun ruleIcon(id: String): Int? = when (id) {
+    "unknownIncomingCall" -> R.drawable.ic_phone_incoming
+    "unknownIncomingSms" -> R.drawable.ic_message_square
+    "unknownOutgoingCall" -> R.drawable.ic_phone_outgoing
+    "unknownOutgoingSms" -> R.drawable.ic_send
+    "telemarketingCalls" -> R.drawable.ic_phone_off
+    else -> null
+}
+
+@DrawableRes
+fun reasonIcon(source: String): Int? = when (source) {
+    "caregiver" -> R.drawable.ic_user_round
+    "agreement" -> R.drawable.ic_handshake
+    "request" -> R.drawable.ic_hand
+    else -> null
 }
 
 // ==========================================================================
