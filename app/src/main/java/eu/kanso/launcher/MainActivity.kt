@@ -11,40 +11,24 @@ import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.tooling.preview.Preview
-import eu.kanso.launcher.ui.theme.KansoLauncherTheme
+import java.time.LocalDate
 
+import eu.kanso.launcher.policy.activeRules
 import eu.kanso.launcher.policy.parsePolicy
+import eu.kanso.launcher.ui.theme.KansoLauncherTheme
 
 class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
         val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
+        val rules = activeRules(policy, LocalDate.now())
         setContent {
             KansoLauncherTheme {
                 Scaffold(modifier = Modifier.fillMaxSize()) { innerPadding ->
-                    Greeting(
-                        name = policy.version.toString(),
-                        modifier = Modifier.padding(innerPadding)
-                    )
+                    RulesScreen(rules, modifier = Modifier.padding(innerPadding))
                 }
             }
         }
-    }
-}
-
-@Composable
-fun Greeting(name: String, modifier: Modifier = Modifier) {
-    Text(
-        text = "Hello $name!",
-        modifier = modifier
-    )
-}
-
-@Preview(showBackground = true)
-@Composable
-fun GreetingPreview() {
-    KansoLauncherTheme {
-        Greeting("Android")
     }
 }
