@@ -21,7 +21,7 @@ class MainActivity : ComponentActivity() {
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
         enableEdgeToEdge()
-        
+
         val rules = try {
             val policy = parsePolicy(assets.open("policy.json").bufferedReader().readText())
             activeRules(policy, LocalDate.now())

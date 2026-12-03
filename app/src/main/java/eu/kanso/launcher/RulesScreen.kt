@@ -19,18 +19,23 @@ import eu.kanso.launcher.policy.Rule
 // ==========================================================================
 
 @Composable
-fun RulesScreen(rules: Map<String, Rule>, modifier: Modifier = Modifier) {
+fun RulesScreen(rules: Map<String, Rule>?, modifier: Modifier = Modifier) {
     LazyColumn(modifier) {
         item {
             Text(stringResource(R.string.rules_title))
         }
-        if (rules.isEmpty()) {
+        if (rules == null) {
+            item {
+                Text(stringResource(R.string.rules_unreadable))
+            }
+        } else if (rules.isEmpty()) {
             item {
                 Text(stringResource(R.string.rules_empty))
             }
-        }
-        items(rules.entries.toList()) { (name, rule) ->
-            RuleCard(name, rule)
+        } else {
+            items(rules.entries.toList()) { (name, rule) ->
+                RuleCard(name, rule)
+            }
         }
     }
 }
