@@ -1,7 +1,7 @@
 package eu.kanso.launcher.policy
 
-import java.time.LocalDate
 import kotlinx.serialization.Serializable
+import java.time.LocalDate
 
 @Serializable
 data class Reason(

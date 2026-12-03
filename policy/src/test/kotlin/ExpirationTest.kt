@@ -1,9 +1,9 @@
 package eu.kanso.launcher.policy
 
-import java.time.LocalDate
 import org.junit.Assert.assertFalse
 import org.junit.Assert.assertTrue
 import org.junit.Test
+import java.time.LocalDate
 
 class ExpirationTest {
     private val expiresAt = LocalDate.of(2026, 12, 4)

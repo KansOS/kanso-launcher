@@ -1,8 +1,8 @@
 package eu.kanso.launcher.policy
 
-import java.time.LocalDate
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.json.Json
+import java.time.LocalDate
 
 @Serializable
 data class Guidance(
