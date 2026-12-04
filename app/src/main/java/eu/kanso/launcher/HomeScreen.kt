@@ -1,7 +1,10 @@
 package eu.kanso.launcher
 
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
+import androidx.compose.foundation.layout.fillMaxWidth
+import androidx.compose.foundation.layout.height
 import androidx.compose.foundation.layout.padding
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.Text
@@ -10,26 +13,39 @@ import androidx.compose.runtime.LaunchedEffect
 import androidx.compose.runtime.mutableStateOf
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.res.stringResource
 import androidx.compose.ui.unit.dp
+import kotlinx.coroutines.delay
 import java.time.Instant
 import java.time.LocalDate
 import java.time.LocalTime
 import java.time.ZoneId
 import java.time.format.DateTimeFormatter
-import kotlinx.coroutines.delay
 import java.util.Locale
+
+import eu.kanso.launcher.ui.Tile
 
 // ==========================================================================
 // COMPOSABLES
 // ==========================================================================
 
 @Composable
-fun HomeScreen(now: Instant, modifier: Modifier = Modifier) {
+fun HomeScreen(
+    now: Instant,
+    onOpenRules: () -> Unit,
+    modifier: Modifier = Modifier
+) {
     val local = now.atZone(ZoneId.systemDefault())
-
     Column(modifier = modifier.fillMaxSize().padding(24.dp)) {
         Text(clockTime(local.toLocalTime()), style = MaterialTheme.typography.displayLarge)
         Text(clockDate(local.toLocalDate()))
+        Spacer(Modifier.height(32.dp))
+        Tile(
+            R.drawable.ic_eye,
+            stringResource(R.string.tile_rules),
+            onOpenRules,
+            Modifier.fillMaxWidth()
+        )
     }
 }
 
