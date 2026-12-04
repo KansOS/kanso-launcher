@@ -11,7 +11,10 @@ import java.time.format.DateTimeFormatter
 object OffsetDateTimeSerializer : KSerializer<OffsetDateTime> {
     override val descriptor = PrimitiveSerialDescriptor("OffsetDateTime", PrimitiveKind.STRING)
 
-    override fun serialize(encoder: Encoder, value: OffsetDateTime) {
+    override fun serialize(
+        encoder: Encoder,
+        value: OffsetDateTime
+    ) {
         encoder.encodeString(DateTimeFormatter.ISO_OFFSET_DATE_TIME.format(value))
     }
 

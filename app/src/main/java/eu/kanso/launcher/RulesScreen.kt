@@ -40,7 +40,11 @@ const val ENDING_SOON_DAYS = 7
 // ==========================================================================
 
 @Composable
-fun RulesScreen(rules: List<Rule>?, now: Instant, modifier: Modifier = Modifier) {
+fun RulesScreen(
+    rules: List<Rule>?,
+    now: Instant,
+    modifier: Modifier = Modifier
+) {
     LazyColumn(
         modifier = modifier,
         contentPadding = PaddingValues(24.dp),
@@ -66,7 +70,10 @@ fun RulesScreen(rules: List<Rule>?, now: Instant, modifier: Modifier = Modifier)
 }
 
 @Composable
-fun RuleCard(rule: Rule, now: Instant) {
+fun RuleCard(
+    rule: Rule,
+    now: Instant
+) {
     val secondary = MaterialTheme.colorScheme.onSurfaceVariant
     val endDate = stringResource(R.string.expires_on, frenchDate(rule.expiresAt))
     val days = daysLeft(rule.expiresAt, now)

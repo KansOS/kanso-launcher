@@ -11,7 +11,10 @@ object Logger {
         Log.i(TAG, message)
     }
 
-    fun error(message: String, throwable: Throwable? = null) {
+    fun error(
+        message: String,
+        throwable: Throwable? = null
+    ) {
         Log.e(TAG, message, throwable)
     }
 
@@ -27,7 +30,10 @@ object Logger {
         Log.v(TAG, message)
     }
 
-    fun assert(condition: Boolean, message: String) {
+    fun assert(
+        condition: Boolean,
+        message: String
+    ) {
         if (!condition) {
             Log.wtf(TAG, message)
         }

@@ -7,7 +7,10 @@ import java.time.Instant
 import java.time.OffsetDateTime
 
 class ActiveRulesTest {
-    private fun rule(id: String, expiresAt: String) = Rule(
+    private fun rule(
+        id: String,
+        expiresAt: String
+    ) = Rule(
         id = id,
         domain = "communication",
         value = JsonPrimitive("askCaregiver"),
